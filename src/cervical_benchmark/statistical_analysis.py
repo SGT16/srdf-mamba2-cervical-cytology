@@ -8,26 +8,71 @@ import pandas as pd
 from scipy.stats import friedmanchisquare, rankdata, studentized_range, wilcoxon
 
 
-def build_statistical_workbook(
-    runs: pd.DataFrame,
-    output_path: str | Path,
+def compute_statistical_tables(
+    fold_metrics: pd.DataFrame,
     metric: str = "test.f1_macro",
-) -> None:
-    required = {"dataset.slug", "model_name", "seed", "fold", metric}
-    if missing := sorted(required - set(runs.columns)):
+    *,
+    expected_folds: int = 5,
+    expected_seeds: int = 3,
+) -> dict[str, pd.DataFrame]:
+    """Compute paired tests from seed-averaged, fold-level metrics.
+
+    ``fold_metrics`` must contain metrics recomputed after averaging the
+    training-seed probabilities within each fold. Averaging seed-level F1
+    scores here would not be equivalent because macro-F1 is nonlinear.
+    """
+
+    required = {
+        "dataset.slug",
+        "model_name",
+        "fold",
+        "seeds_averaged",
+        metric,
+    }
+    if missing := sorted(required - set(fold_metrics.columns)):
         raise ValueError(f"Statistical analysis is missing columns: {missing}")
+    identity = ["dataset.slug", "model_name", "fold"]
+    if fold_metrics.duplicated(identity).any():
+        duplicates = (
+            fold_metrics.loc[fold_metrics.duplicated(identity, keep=False), identity]
+            .drop_duplicates()
+            .to_dict(orient="records")
+        )
+        raise ValueError(
+            "Statistical analysis requires exactly one seed-averaged metric "
+            f"row per dataset-model-fold; duplicates: {duplicates[:5]}"
+        )
     rank_rows: list[dict[str, object]] = []
     friedman_rows: list[dict[str, object]] = []
     nemenyi_rows: list[dict[str, object]] = []
     wilcoxon_rows: list[dict[str, object]] = []
 
-    for dataset, dataset_runs in runs.groupby("dataset.slug", sort=True):
-        # The split seed is fixed, so different training seeds reuse the same
-        # held-out groups. Average seeds within each fold before inference; the
-        # five folds, rather than seed-fold pairs, are the independent blocks.
-        pivot = dataset_runs.pivot_table(
-            index="fold", columns="model_name", values=metric, aggfunc="mean"
-        ).dropna(axis=0, how="any")
+    for dataset, dataset_folds in fold_metrics.groupby("dataset.slug", sort=True):
+        fold_counts = dataset_folds.groupby("model_name")["fold"].nunique()
+        if not fold_counts.eq(expected_folds).all():
+            invalid = fold_counts.loc[~fold_counts.eq(expected_folds)].to_dict()
+            raise ValueError(
+                f"Expected {expected_folds} folds per model in {dataset}; "
+                f"found: {invalid}"
+            )
+        seeds = pd.to_numeric(
+            dataset_folds["seeds_averaged"], errors="coerce"
+        )
+        if seeds.isna().any() or not seeds.eq(expected_seeds).all():
+            found = sorted(dataset_folds["seeds_averaged"].dropna().unique())
+            raise ValueError(
+                f"Expected {expected_seeds} averaged seeds in every fold of "
+                f"{dataset}; found: {found}"
+            )
+        # The split seed is fixed, so the five seed-averaged folds, rather than
+        # seed-fold runs, are the independent blocks.
+        pivot = dataset_folds.pivot(
+            index="fold", columns="model_name", values=metric
+        )
+        if pivot.isna().any().any():
+            raise ValueError(
+                f"Models in {dataset} do not share the same complete folds"
+            )
         if pivot.empty:
             continue
         ranks = pivot.rank(axis=1, ascending=False, method="average")
@@ -39,9 +84,10 @@ def build_statistical_workbook(
                     "model": model,
                     "complete_folds": len(pivot),
                     "seeds_averaged_within_fold": int(
-                        dataset_runs.loc[
-                            dataset_runs["model_name"] == model, "seed"
-                        ].nunique()
+                        dataset_folds.loc[
+                            dataset_folds["model_name"] == model,
+                            "seeds_averaged",
+                        ].iloc[0]
                     ),
                     "average_rank": float(average_rank),
                 }
@@ -55,7 +101,10 @@ def build_statistical_workbook(
                     "dataset": dataset,
                     "models": pivot.shape[1],
                     "complete_folds": len(pivot),
-                    "analysis_unit": "fold after averaging training seeds",
+                    "analysis_unit": (
+                        "fold-level metric recomputed from training-seed-"
+                        "averaged probabilities"
+                    ),
                     "statistic": float(statistic),
                     "p_value": float(p_value),
                 }
@@ -100,16 +149,39 @@ def build_statistical_workbook(
             )
         adjusted = _holm_adjust([row["p_value"] for row in dataset_wilcoxon])
         for row, adjusted_p in zip(dataset_wilcoxon, adjusted, strict=True):
+            row["holm_scope"] = "within dataset/protocol"
+            row["holm_family_size"] = len(dataset_wilcoxon)
             row["p_value_holm"] = adjusted_p
             wilcoxon_rows.append(row)
+
+    return {
+        "average_ranks": pd.DataFrame(rank_rows),
+        "friedman": pd.DataFrame(friedman_rows),
+        "nemenyi": pd.DataFrame(nemenyi_rows),
+        "wilcoxon_holm": pd.DataFrame(wilcoxon_rows),
+    }
+
+
+def build_statistical_workbook(
+    fold_metrics: pd.DataFrame,
+    output_path: str | Path,
+    metric: str = "test.f1_macro",
+    *,
+    expected_folds: int = 5,
+    expected_seeds: int = 3,
+) -> None:
+    tables = compute_statistical_tables(
+        fold_metrics,
+        metric=metric,
+        expected_folds=expected_folds,
+        expected_seeds=expected_seeds,
+    )
 
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with pd.ExcelWriter(output_path) as writer:
-        pd.DataFrame(rank_rows).to_excel(writer, sheet_name="average_ranks", index=False)
-        pd.DataFrame(friedman_rows).to_excel(writer, sheet_name="friedman", index=False)
-        pd.DataFrame(nemenyi_rows).to_excel(writer, sheet_name="nemenyi", index=False)
-        pd.DataFrame(wilcoxon_rows).to_excel(writer, sheet_name="wilcoxon_holm", index=False)
+        for sheet_name, table in tables.items():
+            table.to_excel(writer, sheet_name=sheet_name, index=False)
 
 
 def _holm_adjust(p_values: list[float]) -> list[float]:

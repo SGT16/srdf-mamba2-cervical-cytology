@@ -141,8 +141,14 @@ def main() -> None:
             compact=live_fast,
         )
         if not live_fast:
+            fold_metrics_path = destination / "seed_averaged_fold_metrics.xlsx"
+            if not fold_metrics_path.exists():
+                raise FileNotFoundError(
+                    "Final statistical analysis requires seed-averaged fold "
+                    f"metrics: {fold_metrics_path}"
+                )
             build_statistical_workbook(
-                combined_summary,
+                read_table(fold_metrics_path),
                 destination / "statistical_tests.xlsx",
             )
 

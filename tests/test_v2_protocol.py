@@ -8,7 +8,7 @@ import pytest
 from cervical_benchmark.artifacts import aggregate_group_predictions
 from cervical_benchmark.data import make_grouped_cv_split
 from cervical_benchmark.fingerprint import protocol_fingerprint
-from cervical_benchmark.statistical_analysis import build_statistical_workbook
+from cervical_benchmark.statistical_analysis import compute_statistical_tables
 from scripts.export_oof_predictions import _average_training_seed_predictions
 
 
@@ -30,34 +30,48 @@ def test_protocol_fingerprint_changes_with_source_group(tmp_path: Path) -> None:
     assert first != second
 
 
-def test_statistical_workbook_contains_required_tests(tmp_path: Path) -> None:
+def test_statistical_tables_use_precomputed_seed_averaged_fold_metrics() -> None:
     rows = []
-    for seed in (42, 123):
-        for fold in (0, 1):
-            for index, model in enumerate(("a", "b", "c")):
-                rows.append(
-                    {
-                        "dataset.slug": "demo",
-                        "model_name": model,
-                        "seed": seed,
-                        "fold": fold,
-                        "test.f1_macro": 0.9 - 0.02 * index + 0.001 * fold,
-                    }
-                )
-    output = tmp_path / "statistics.xlsx"
-    build_statistical_workbook(pd.DataFrame(rows), output)
-    assert output.exists()
-    assert set(pd.ExcelFile(output).sheet_names) == {
+    for fold in (0, 1):
+        for index, model in enumerate(("a", "b", "c")):
+            rows.append(
+                {
+                    "dataset.slug": "demo",
+                    "model_name": model,
+                    "fold": fold,
+                    "seeds_averaged": 3,
+                    "test.f1_macro": 0.9 - 0.02 * index + 0.001 * fold,
+                }
+            )
+    tables = compute_statistical_tables(
+        pd.DataFrame(rows), expected_folds=2
+    )
+    assert set(tables) == {
         "average_ranks",
         "friedman",
         "nemenyi",
         "wilcoxon_holm",
     }
-    ranks = pd.read_excel(output, sheet_name="average_ranks")
-    comparisons = pd.read_excel(output, sheet_name="wilcoxon_holm")
+    ranks = tables["average_ranks"]
+    comparisons = tables["wilcoxon_holm"]
     assert ranks["complete_folds"].eq(2).all()
-    assert ranks["seeds_averaged_within_fold"].eq(2).all()
+    assert ranks["seeds_averaged_within_fold"].eq(3).all()
     assert comparisons["n_pairs"].eq(2).all()
+
+
+def test_statistical_tables_reject_seed_level_duplicates() -> None:
+    rows = [
+        {
+            "dataset.slug": "demo",
+            "model_name": "a",
+            "fold": 0,
+            "seeds_averaged": 1,
+            "test.f1_macro": value,
+        }
+        for value in (0.8, 0.9)
+    ]
+    with pytest.raises(ValueError, match="one seed-averaged metric row"):
+        compute_statistical_tables(pd.DataFrame(rows))
 
 
 def test_fixed_split_seed_keeps_assignments_identical_across_training_seeds() -> None:
