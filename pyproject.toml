@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "srdf-mamba2-cervical-cytology"
+version = "0.2.0"
+description = "Leakage-aware multi-dataset cervical cytology benchmark for SRDF-Mamba2"
+requires-python = ">=3.11"
+
+[project.scripts]
+cervical-check = "cervical_benchmark.check_data:main"
+cervical-train = "cervical_benchmark.train:main"
+cervical-benchmark = "cervical_benchmark.benchmark:main"
+cervical-summarize = "cervical_benchmark.summarize:main"
+cervical-ablation = "cervical_benchmark.ablation:main"
+cervical-compare-proposed = "cervical_benchmark.compare_proposed:main"
+cervical-compare-speed = "cervical_benchmark.compare_speed:main"
+cervical-models = "cervical_benchmark.list_models:main"
+cervical-multidataset-summary = "cervical_benchmark.multidataset_summary:main"
+cervical-export-excel = "cervical_benchmark.excel_export:main"
+cervical-download-datasets = "cervical_benchmark.download_datasets:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

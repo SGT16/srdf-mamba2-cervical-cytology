@@ -1,0 +1,103 @@
+data:
+  dataset: image_folder
+  slug: cric_cervix_multiclass
+  base_slug: cric_cervix
+  protocol: multiclass
+  name: CRIC Cervix (6-class Bethesda)
+  task: 6-class Bethesda cell classification
+  root: ${CERVICAL_DATA_ROOT}/cric_cervix/prepared
+  split_strategy: stratified_group_kfold
+  split_seed: 42
+  num_folds: 5
+  image_size: 224
+  augmentation_policy: geometric
+  val_fraction: 0.15
+  test_fraction: 0.15
+  num_workers: 8
+  prefetch_factor: 4
+  require_complete: true
+  group_strategy: image
+  group_description: all cell crops from the same annotated CRIC source image are
+    assigned to one fold
+  group_level: source_image
+  report_group_level_metrics: false
+  expected_num_samples: 11534
+  expected_num_groups: 400
+  manifest:
+    file: manifest.csv
+    path_column: image_path
+    class_column: label
+    group_column: source_image_id
+  class_map:
+    Negative_for_intraepithelial_lesion: NILM
+    ASC-US: ASC-US
+    ASC-H: ASC-H
+    LSIL: LSIL
+    HSIL: HSIL
+    SCC: SCC
+  class_order:
+  - NILM
+  - ASC-US
+  - LSIL
+  - ASC-H
+  - HSIL
+  - SCC
+  expected_counts:
+    NILM: 6779
+    ASC-US: 606
+    LSIL: 1360
+    ASC-H: 925
+    HSIL: 1703
+    SCC: 161
+training:
+  epochs: 100
+  batch_size: 64
+  gradient_accumulation_steps: 1
+  learning_rate: 0.0003
+  weight_decay: 0.05
+  warmup_epochs: 5
+  label_smoothing: 0.1
+  grad_clip: 1.0
+  precision: auto
+  pretrained: false
+  early_stopping_patience: 15
+  early_stopping_min_epochs: 30
+benchmark:
+  seeds:
+  - 42
+  - 123
+  - 2025
+  folds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  continue_on_error: false
+  refresh_completed_metrics_workbook: true
+  models:
+  - srdf_mamba2_a5_hier
+  - srdf_mamba2_a7_fast
+  - vision_mamba2_tiny
+  - vision_mamba2_small
+  - vmamba_tiny
+  - medmamba_s
+  - mambavision_tiny
+  - resnet50
+  - efficientnet_b0
+  - convnext_tiny
+  - pvt_v2_b2
+  - caformer_s18
+  - maxvit_tiny_tf_224
+  model_overrides: {}
+  output_dir: outputs/v2/standalone/core/cric_cervix
+artifacts:
+  profile_flops: true
+  cache_profile_flops: true
+  bootstrap_samples: 2000
+  confidence_level: 0.95
+  save_annotated_test_images: true
+  paper_examples_per_group: 16
+  save_saliency_examples: true
+  saliency_examples_per_group: 4
+  retain_checkpoint: true

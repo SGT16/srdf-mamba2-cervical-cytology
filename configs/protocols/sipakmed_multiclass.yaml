@@ -1,0 +1,83 @@
+data:
+  dataset: sipakmed
+  slug: sipakmed_multiclass
+  base_slug: sipakmed
+  protocol: multiclass
+  name: SIPaKMeD (5-class original)
+  task: 5-class cell-type classification
+  root: ${CERVICAL_DATA_ROOT}/sipakmed
+  split_strategy: stratified_group_kfold
+  split_seed: 42
+  num_folds: 5
+  image_size: 224
+  augmentation_policy: geometric
+  val_fraction: 0.15
+  test_fraction: 0.15
+  num_workers: 8
+  prefetch_factor: 4
+  require_complete: true
+  group_strategy: image
+  group_description: all cropped cells sharing the same original SIPaKMeD source-image
+    identifier are assigned to one fold; patient identifiers are unavailable
+  group_level: source_image
+  report_group_level_metrics: false
+  expected_num_samples: 4049
+  expected_num_groups: 966
+  class_order:
+  - Dyskeratotic
+  - Koilocytotic
+  - Metaplastic
+  - Parabasal
+  - Superficial-Intermediate
+training:
+  epochs: 100
+  batch_size: 64
+  gradient_accumulation_steps: 1
+  learning_rate: 0.0003
+  weight_decay: 0.05
+  warmup_epochs: 5
+  label_smoothing: 0.1
+  grad_clip: 1.0
+  precision: auto
+  pretrained: false
+  early_stopping_patience: 15
+  early_stopping_min_epochs: 30
+benchmark:
+  seeds:
+  - 42
+  - 123
+  - 2025
+  folds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  continue_on_error: false
+  refresh_completed_metrics_workbook: true
+  models:
+  - srdf_mamba2_a5_hier
+  - srdf_mamba2_a7_fast
+  - vision_mamba2_tiny
+  - vision_mamba2_small
+  - vmamba_tiny
+  - medmamba_s
+  - mambavision_tiny
+  - resnet50
+  - efficientnet_b0
+  - convnext_tiny
+  - pvt_v2_b2
+  - caformer_s18
+  - maxvit_tiny_tf_224
+  model_overrides: {}
+  output_dir: outputs/v2/standalone/core/sipakmed
+artifacts:
+  profile_flops: true
+  cache_profile_flops: true
+  bootstrap_samples: 2000
+  confidence_level: 0.95
+  save_annotated_test_images: true
+  paper_examples_per_group: 16
+  save_saliency_examples: true
+  saliency_examples_per_group: 4
+  retain_checkpoint: true

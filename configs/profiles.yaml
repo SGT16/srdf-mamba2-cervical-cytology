@@ -1,0 +1,76 @@
+profiles:
+  standalone_core:
+    description: >-
+      Confirmatory 13-model comparison on the six paper protocols. The two CRIC
+      protocols share one prepared dataset but use different class mappings.
+    datasets:
+      - sipakmed
+      - herlev
+      - cric_cervix
+      - cric_cervix_three_class
+      - large_annotated_tct
+      - riva_cell
+    seeds: [42, 123, 2025]
+    folds: [0, 1, 2, 3, 4]
+    epochs: 100
+    output_namespace: standalone/core
+    lightweight_artifacts: true
+    models:
+      - srdf_mamba2_a5_hier
+      - srdf_mamba2_a7_fast
+      - vision_mamba2_tiny
+      - vision_mamba2_small
+      - vmamba_tiny
+      - medmamba_s
+      - mambavision_tiny
+      - resnet50
+      - efficientnet_b0
+      - convnext_tiny
+      - pvt_v2_b2
+      - caformer_s18
+      - maxvit_tiny_tf_224
+
+  standalone_progressive:
+    description: >-
+      Progressive SRDF additions A0-A4 and A6 on the five protocols used for
+      architecture analysis. A5 and A7 are reused from the core panel.
+    datasets:
+      - sipakmed
+      - herlev
+      - cric_cervix_three_class
+      - large_annotated_tct
+      - riva_cell
+    seeds: [42, 123, 2025]
+    folds: [0, 1, 2, 3, 4]
+    epochs: 100
+    output_namespace: standalone/progressive
+    lightweight_artifacts: true
+    models:
+      - srdf_mamba2_a0_routes
+      - srdf_mamba2_a1_mean
+      - srdf_mamba2_a2_diremb
+      - srdf_mamba2_a3_gate
+      - srdf_mamba2_a4_local
+      - srdf_mamba2_a6_compact
+
+  standalone_ablation:
+    description: >-
+      Controlled removals B1-B5 on the same five architecture-analysis
+      protocols, compared with the core SRDF-Mamba2-Full result.
+    datasets:
+      - sipakmed
+      - herlev
+      - cric_cervix_three_class
+      - large_annotated_tct
+      - riva_cell
+    seeds: [42, 123, 2025]
+    folds: [0, 1, 2, 3, 4]
+    epochs: 100
+    output_namespace: standalone/ablation
+    lightweight_artifacts: true
+    models:
+      - srdf_mamba2_b1_single_route
+      - srdf_mamba2_b2_independent_mixers
+      - srdf_mamba2_b3_mean_fusion
+      - srdf_mamba2_b4_no_local_mixer
+      - srdf_mamba2_b5_no_direction_embeddings

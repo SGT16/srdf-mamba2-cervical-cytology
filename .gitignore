@@ -1,0 +1,40 @@
+.venv/
+.cervicalenv/
+.cuda-*/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local datasets, derived crops, and experiment artifacts
+data/
+outputs/
+results/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Third-party repositories are fetched at pinned revisions
+third_party/
+
+# Local build and editor artifacts
+tmp/
+node_modules/
+.vscode/
+.idea/
+*.log
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc
+*.synctex.gz
+*.zip
+*.7z
+Thumbs.db
+.DS_Store
