@@ -1,0 +1,24 @@
+{
+  "python_files_syntax_checked": 14,
+  "cpu_metadata_integrity_tests": {
+    "passed": 11,
+    "failed": 0
+  },
+  "frozen_source_statistic_branches_checked": [
+    "MultiDirectionalMambaBlock",
+    "SRDFDirectionalBlock",
+    "CompactMultiDirectionalMambaBlock"
+  ],
+  "CUDA_runtime_executed": false,
+  "checkpoint_loading_executed": false,
+  "logit_equivalence_executed": false,
+  "PowerShell_runtime_executed": false,
+  "hardware_blocker": "No NVIDIA CUDA runtime, torch or trained weights available in preparation environment",
+  "no_training_entrypoint_included": true,
+  "default_maxvit_initialization": "ImageNet pretrained, then cervical task fine-tuned",
+  "explicit_scratch_selection_tested": true,
+  "parent_directory_metadata_filter_tested": true,
+  "package_update": "bf16 default consistent with prior primary cost measurement; explicit Windows path conversion verified without root guessing",
+  "default_precision": "bf16",
+  "explicit_windows_to_wsl_path_mapping_tested": true
+}

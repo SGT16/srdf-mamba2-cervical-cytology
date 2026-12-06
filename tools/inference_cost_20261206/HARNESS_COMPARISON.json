@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-06",
+  "archived_module": "tools/inference_cost",
+  "actual_module": "tools/inference_cost_20261206",
+  "files": [
+    {
+      "path": "common.py",
+      "archived_sha256": "e5242d523e3cc0fa06ea240ecec03f48e9a77cefd4004c3c5e89bc128477a83c",
+      "measured_v3_sha256": "524027fe2f0350370db7552599e3ef03ebaaf8c596910648372a8ce2c54cbd51",
+      "identical": false
+    },
+    {
+      "path": "measure.py",
+      "archived_sha256": "f54ea233d93ee76ad8e532cb31304f5473a00890495d182efe04e59cef7b705d",
+      "measured_v3_sha256": "78f6a731757e7f8f2a391fc91e75d7a7cbf51d6d4894e442f57be8051139bb62",
+      "identical": false
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "archived_sha256": "33ad0f36ffdba93076c379a2ecc9d7c48ad5bba3b679ddc4e484455b0e221765",
+      "measured_v3_sha256": "33ad0f36ffdba93076c379a2ecc9d7c48ad5bba3b679ddc4e484455b0e221765",
+      "identical": true
+    }
+  ],
+  "frozen_model_source_files": [
+    {
+      "path": "code_snapshot/PLAINMAMBA_LICENSE",
+      "same_as_archived_model_source": true,
+      "sha256": "b52e89b364918149602d3004e62093279198983b50e58c5896d2dfcfbdee82ad",
+      "bytes": 11401
+    },
+    {
+      "path": "code_snapshot/cervical_benchmark/__init__.py",
+      "same_as_archived_model_source": true,
+      "sha256": "539371de893fe2f36568a587e64dfe38adfc7fad93d6d9885fccf95820a7f444",
+      "bytes": 348
+    },
+    {
+      "path": "code_snapshot/cervical_benchmark/models.py",
+      "same_as_archived_model_source": true,
+      "sha256": "910887f8b10c52a849072dccd6b76d9fadb97d79fdcc922f518f4ee6c529216b",
+      "bytes": 48002
+    },
+    {
+      "path": "code_snapshot/close_method.py",
+      "same_as_archived_model_source": true,
+      "sha256": "5d91fea827d56cef387ec99c510b77a1b3066dc20ad1847d9636e8ca868ba6e2",
+      "bytes": 2431
+    },
+    {
+      "path": "code_snapshot/matched_plainmamba.py",
+      "same_as_archived_model_source": true,
+      "sha256": "325d5c25678efad9e44d655e2270775ad58a184300befd11e0d596fe9217298b",
+      "bytes": 4760
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/CPU_PREFLIGHT.json",
+      "same_as_archived_model_source": true,
+      "sha256": "88613cd3818373f139fd0dd92e894accf3417a2666dce8f356ed0741a75db576",
+      "bytes": 1172
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/MMCV-LICENSE",
+      "same_as_archived_model_source": true,
+      "sha256": "866d999d3ca92d2c5dc9b0afc941c5fac6529e2d180fc638274f91f7fce161d7",
+      "bytes": 11413
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/PROVENANCE.md",
+      "same_as_archived_model_source": true,
+      "sha256": "7b0f6384b9c1f242d3830edc6cbb7f7f2c45ad15643aaed476df0fc409b98629",
+      "bytes": 3326
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/__init__.py",
+      "same_as_archived_model_source": true,
+      "sha256": "089d8bf63cd5c1ce8aa232ede4e1d0877bb55027ff974f642a78a08267b513cb",
+      "bytes": 56
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/compat.py",
+      "same_as_archived_model_source": true,
+      "sha256": "2b8bf970dc7bd43f4064498e29028d26d8709a28b75bb19380599ac3198631b3",
+      "bytes": 7163
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/custom_avg_pooling.py",
+      "same_as_archived_model_source": true,
+      "sha256": "0e4e9195cdab635e9d02f6d21aac242fd819d59a41a2dfa7bc0dd140f606ffcd",
+      "bytes": 572
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/patch_embed.py",
+      "same_as_archived_model_source": true,
+      "sha256": "960fc7ca7940a867dde2cc1581f208e33955d7f33abee9c33191e3f1656de25e",
+      "bytes": 5881
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/plain_mamba.py",
+      "same_as_archived_model_source": true,
+      "sha256": "a728e20bd22c0e6aabf00dccfe38fb881b64dee6a1c490d742dbd7ab216c5aa5",
+      "bytes": 8623
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/plain_mamba_layer.py",
+      "same_as_archived_model_source": true,
+      "sha256": "8ee9ab2b8f6b5dc0bc10e82583b5db3cb5244bd5417e7d63c52460b8da95af9f",
+      "bytes": 11523
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/upstream_digests.json",
+      "same_as_archived_model_source": true,
+      "sha256": "4018f484b8f6727619fac3668f85e40d306b0f82281f3ab57e390e701337dc3e",
+      "bytes": 1545
+    }
+  ],
+  "actual_harness_copied_without_edit": true,
+  "runtime_executed_during_public_packaging": false,
+  "private_mapping_and_provenance_configs_excluded": true
+}

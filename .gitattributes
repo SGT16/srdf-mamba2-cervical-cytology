@@ -25,3 +25,12 @@
 *.gz binary
 *.tar binary
 *.whl binary
+
+# Preserve the bytes recorded in the published measurement manifests.
+/measurements/** -text
+/reproducibility_addendum/** -text
+/tools/inference_cost/** -text
+/tools/inference_cost_20261206/** -text
+/tools/inference_cost_package.zip* -text
+/PACKAGE_MANIFEST.json -text
+/GITHUB_EKLEME_NOTU_TR.md -text

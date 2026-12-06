@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "scope": "directory",
+  "hash_algorithm": "SHA-256",
+  "nested_archives_expanded": false,
+  "files": [
+    {
+      "path": "README_EN.md",
+      "size_bytes": 2509,
+      "sha256": "533f8af27408ce239f6af02a2c7d9278fc933ad0e9fd73ed0cdfd40046506a0a"
+    },
+    {
+      "path": "README_TR.md",
+      "size_bytes": 2953,
+      "sha256": "1b6031095a38821e65d8b7f47fa7017aea5d22eed725f2fd843a69a1133a15b0"
+    },
+    {
+      "path": "REPRODUCIBILITY.md",
+      "size_bytes": 8867,
+      "sha256": "57906330c00f9f7200dd871638f5f47db1fd8f1d184006e9fdf950a75667429a"
+    },
+    {
+      "path": "build_metadata.py",
+      "size_bytes": 11434,
+      "sha256": "3b9c03000754b4013b4554b1ecc7c2b33062d8d71da96a3d27c0ec2500530b54"
+    },
+    {
+      "path": "checkpoint_inventory.csv",
+      "size_bytes": 93,
+      "sha256": "9f32fe876e75f4b54e6ab29ea7cbe6f39b634e5b04bbf5121ef74297e93f78ed"
+    },
+    {
+      "path": "data/all_current_paired_comparisons.csv",
+      "size_bytes": 38388,
+      "sha256": "587141f8878c7f3e11dc5ad9d1415c181db0570fad8a02fc59e3cce5ec46a261"
+    },
+    {
+      "path": "data/all_current_paired_seed_differences.csv",
+      "size_bytes": 42952,
+      "sha256": "eeddf207e690289cb5431c30ec89676f5ce9599b9acfb47bf3667ace95b43a3f"
+    },
+    {
+      "path": "data/matched_comparisons_four_family_full_precision.csv",
+      "size_bytes": 1456,
+      "sha256": "838a8c2219c37ae6823db09e08ee6339509808d2df1531c820ff2e031c05b87f"
+    },
+    {
+      "path": "experiment_blocks.csv",
+      "size_bytes": 249,
+      "sha256": "f58a2eb03546e18270c8ac8cd415572163f64d64fec416561f5505d8795e70d4"
+    },
+    {
+      "path": "experiment_registry.csv",
+      "size_bytes": 580364,
+      "sha256": "bff88ff27d8e3ba333b3f99c4f0f8edd824d762c581c82b47b1623851aed543f"
+    },
+    {
+      "path": "make_manifest.py",
+      "size_bytes": 4139,
+      "sha256": "1694f7932430e9840b41b35bc22e9630d98a1c4c06593d5c7606e5d7c06881aa"
+    },
+    {
+      "path": "public_repository_snapshot.json",
+      "size_bytes": 2702,
+      "sha256": "9a97c1ac2736966f02d4237573cc3785df9815c183e202cc880aa69716c06dce"
+    },
+    {
+      "path": "recompute_matched_four_family.py",
+      "size_bytes": 4856,
+      "sha256": "e1b21e88ca795aeb18c9d92af9c54f2593de4da10ce718bd92adb70cacffc6a6"
+    },
+    {
+      "path": "requirements-analysis.txt",
+      "size_bytes": 217,
+      "sha256": "bbc7a8da4f6131dd393063f61f1e2616d7760878b6aaf11c9d5ee9bb46bc3f07"
+    },
+    {
+      "path": "source_coverage.json",
+      "size_bytes": 6742,
+      "sha256": "b22fa5a836732d29c3ab756fe8b1a556f3c3ebd9aeeb5e617e4929966607caae"
+    },
+    {
+      "path": "source_manifest_verification.csv",
+      "size_bytes": 23200,
+      "sha256": "732a33f2e0f996254b02e76dd0d42f5fd7dfe1fa9c74123b3e69c9fed6e41305"
+    }
+  ]
+}

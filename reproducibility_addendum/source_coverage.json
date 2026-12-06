@@ -1,0 +1,163 @@
+{
+  "scope": "Local study-release evidence and, when supplied, an explicitly identified read-only public repository snapshot.",
+  "training_registry": {
+    "records": 1965,
+    "primary_conditions": 125,
+    "primary_records": 1875,
+    "repeat_records": 90,
+    "records_by_seed": {
+      "42": 655,
+      "123": 655,
+      "2025": 655
+    },
+    "records_by_group": {
+      "base_run_records": 1635,
+      "factorial_and_reference_controls": 210,
+      "standalone_and_pretraining_comparisons": 60,
+      "matched_block_and_control_repetition": 60
+    },
+    "source": "analysis/tables/training_runs_epochs_and_parameters.csv",
+    "source_sha256": "9f613dd3d06176bb3dc41d02adfc7077a61e32e2f761e46a0bb8794e1b96d3a2"
+  },
+  "base_fit_source_coverage": {
+    "base_records": 1635,
+    "exact_core_source_matches_reported_in_earlier_audit": 855,
+    "unavailable_source_snapshots_reported_in_earlier_audit": 780,
+    "evidence_level": "Previously reported project audit; per-run core-hash ledger is not included in the reduced release. These counts were not independently reverified here.",
+    "per_run_855_780_assignment_available": false
+  },
+  "additional_records": {
+    "count": 330,
+    "composition": [
+      210,
+      60,
+      60
+    ],
+    "all_330_record_metadata_present": true,
+    "selected_epoch_check": "The study reports selection equal to the earliest maximum validation macro-F1 for these 330 fits. No new raw-history audit for all 330 was performed here.",
+    "machine_readable_last_60_confirmation": true,
+    "confirmation_source": "analysis/followup60_dec3/verification/verification.json",
+    "all_330_source_hash_binding_claimed": false
+  },
+  "current_source_manifests": {
+    "matched_control_source_files": 66,
+    "base_source_files": 32,
+    "all_listed_digests_rechecked": true,
+    "matched_control_manifest_sha256": "819fceeafe45ea12588fe3772805d7ddd946d13c8a71dc7f1eb95631b2a2fab3",
+    "frozen_base_manifest_sha256": "311d6e38e264c8a56f46226d5db9aa6499094ff647e2c2b39f2d7ff22f7c698a",
+    "common_core_sources": [
+      {
+        "source_file": "src/cervical_benchmark/engine.py",
+        "sha256": "46b65c5d283fcb836d9eb1820c161aeb12d9958f96dc469e2d06c76c4f1fbfe2",
+        "matches_between_supplied_manifests": true
+      },
+      {
+        "source_file": "src/cervical_benchmark/data.py",
+        "sha256": "3242996e0e2b061b80c292a7997fa349e2b60b91087aeb13836f17857f36fa67",
+        "matches_between_supplied_manifests": true
+      },
+      {
+        "source_file": "src/cervical_benchmark/metrics.py",
+        "sha256": "88506ce144c63787cb059976d2cffb23e9e2eb61b14e1c3c141a60194555f0b3",
+        "matches_between_supplied_manifests": true
+      },
+      {
+        "source_file": "src/cervical_benchmark/profiling.py",
+        "sha256": "d0fa701423a88a19c7258390817c7feebb125167fdd6a7285857f2f0276f5799",
+        "matches_between_supplied_manifests": true
+      }
+    ],
+    "does_not_reconstruct_unavailable_base_sources": true
+  },
+  "checkpoints": {
+    "physical_and_direct_zip_member_checkpoint_files_found": 0,
+    "direct_zip_archives_scanned": [
+      "SRDF-v2-ek-veriler.zip"
+    ],
+    "nested_archive_members_recursively_scanned": false,
+    "supplied_last_60_weight_files": 0,
+    "hashes_in_completion_records_do_not_establish_weight_file_availability": true,
+    "online_snapshot": {
+      "repository_url": "https://github.com/SGT16/srdf-mamba2-cervical-cytology",
+      "commit": "d1db85a14a0eff8dcf2dcf2970712bb681045b41",
+      "tracked_files": 62,
+      "tree_complete": true,
+      "inspected_files": [
+        {
+          "path": "README.md",
+          "git_blob_sha1": "822d88b493bc12b1b0d486b972334fd7bf14bf7f",
+          "git_blob_verified": true,
+          "sha256": "b6d1a097990661f46f9e5e7f9c2ebe7c29ffd5983431faa5d35ae467372b23d2",
+          "byte_identical_to_supplied_base_file": false
+        },
+        {
+          "path": "docs/REPRODUCIBILITY.md",
+          "git_blob_sha1": "e04e285840ecc11570c2292a2f9b95d14fd87d09",
+          "git_blob_verified": true,
+          "sha256": "e3ecd870521580c145aa2b4d1bb3a9e73b1c3033dc34c6de5de5c57aba8ade82",
+          "byte_identical_to_supplied_base_file": false
+        },
+        {
+          "path": "configs/profiles.yaml",
+          "git_blob_sha1": "08c63b4dee2b6d88d966b00dea482326b2811e7a",
+          "git_blob_verified": true,
+          "sha256": "5879a43d58b15776bd0564dcd95961cc9c9b66172289ae2b28264f041c1998fa",
+          "byte_identical_to_supplied_base_file": false
+        },
+        {
+          "path": "src/cervical_benchmark/models.py",
+          "git_blob_sha1": "7c659c76f110650de784f73279c51f372e2cfd1a",
+          "git_blob_verified": true,
+          "sha256": "203cf63138c6a145cff885c0e5ec4410260384f928a6f4fe380c1c65eb107b0b",
+          "byte_identical_to_supplied_base_file": false
+        },
+        {
+          "path": "src/cervical_benchmark/engine.py",
+          "git_blob_sha1": "f54286d716e28ae2afab541f75e8d97756410f63",
+          "git_blob_verified": true,
+          "sha256": "46b65c5d283fcb836d9eb1820c161aeb12d9958f96dc469e2d06c76c4f1fbfe2",
+          "byte_identical_to_supplied_base_file": true
+        },
+        {
+          "path": "src/cervical_benchmark/data.py",
+          "git_blob_sha1": "a44f0d3160e8823a26127fa5abecd7f5a0871acf",
+          "git_blob_verified": true,
+          "sha256": "3242996e0e2b061b80c292a7997fa349e2b60b91087aeb13836f17857f36fa67",
+          "byte_identical_to_supplied_base_file": true
+        },
+        {
+          "path": "src/cervical_benchmark/metrics.py",
+          "git_blob_sha1": "fcb5f82f217de6c0b50d44197e55a722f90f318d",
+          "git_blob_verified": true,
+          "sha256": "88506ce144c63787cb059976d2cffb23e9e2eb61b14e1c3c141a60194555f0b3",
+          "byte_identical_to_supplied_base_file": true
+        }
+      ],
+      "observed_scope_gaps": {
+        "profile_includes_large_annotated_tct": true,
+        "B6_registry_available": false,
+        "matched_PlainMamba_factory_available": false,
+        "matched_control_script_tracked": false,
+        "source_followup60_script_tracked": false,
+        "project_LICENSE_tracked": false
+      },
+      "checkpoint_files_tracked": 0,
+      "does_not_claim_all_repository_files_executed_or_tested": true,
+      "snapshot_audit_modified_repository": false
+    },
+    "local_results_directories_not_inspected": true
+  },
+  "privacy": {
+    "copied_images": 0,
+    "copied_predictions": 0,
+    "copied_weights": 0,
+    "absolute_personal_paths_in_registry": false,
+    "patient_or_cell_identifiers_in_registry": false
+  },
+  "actions": {
+    "training_started": false,
+    "GPU_measurements_performed": false,
+    "repository_license_created": false,
+    "uploaded_by_metadata_builder": false
+  }
+}

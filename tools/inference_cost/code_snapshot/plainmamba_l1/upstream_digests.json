@@ -1,0 +1,22 @@
+{
+  "mmcv_commit": "4c01b026f0afa5a91a5f54aea313788da1e40f95",
+  "official_plainmamba_commit": "0975a1d0d8bca50e7b85cf15e53de2a383ae12a0",
+  "official_source_sha256": {
+    "LICENSE": "b52e89b364918149602d3004e62093279198983b50e58c5896d2dfcfbdee82ad",
+    "README.md": "9df6366a5c7fb6a312fafc4d5b9851ec65d1c6d79dd60c5121af8ca834aaa5a2",
+    "base_backbone.py": "2c86b8ef879ca5dcdb6b155cb3544d71232716a67a33f02d9d56c9bd06349fa9",
+    "custom_avg_pooling.py": "a2bf1da7567c93afe8d1b28a7111962de5d3369bbb864728aa691e7e3c7a0b3e",
+    "image.py": "c02d1a6d200b78ed9d03693f6e128b8710e4551f23cf4cff72959bccc71885c1",
+    "linear_head.py": "f72b168132af0c5db6d44adb7b5697c36d7720f9979969fddd47e4808f36f970",
+    "patch_embed.py": "16dbcb2ba393c92c682d0aca2944aa8253c019f268cfb18ed1b0296557158328",
+    "plain_mamba.py": "9476f3390eb5a6eb4f7c34835b0ad01f76b8b20da1695521c05cba0da325270b",
+    "plain_mamba_l1_in1k_300e.py": "0856f5f74e1ee6ff63528befe4e9590e6029409009a6c7628df972cae967515d",
+    "plain_mamba_layer.py": "1dd51b73eb8b6f23e04f7d85561d4001ba094a416f413c5c9a8451315d390df4",
+    "position_encoding.py": "a7a38611812423059fa09103b78e1c80653615969d5a190621d4f78276eaa7b9"
+  },
+  "raw_helper_source_sha256": {
+    "MMCV/mmcv/cnn/bricks/drop.py": "f6cfbdbb96563d804a913c413a5d1cd82f32e5a13fb8dc5c82f7f3d9e6b3b59c",
+    "MMCV/mmcv/cnn/bricks/transformer.py": "cec9f53d82b7c0ff1d3b744305a09f58a882c845dc7f54b18df5037b3068e858",
+    "PlainMamba/mmcls/models/utils/embed.py": "e8430a67aead9302f65e130abae5ea89608e625a19a8578f0d384b766f1e4c80"
+  }
+}

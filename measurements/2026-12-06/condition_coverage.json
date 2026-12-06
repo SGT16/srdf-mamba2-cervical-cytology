@@ -1,0 +1,92 @@
+{
+  "measurement_date": "2026-12-06",
+  "status": "complete_for_declared_seven_condition_plan",
+  "declared_conditions_completed": 7,
+  "full_panel_conditions": 10,
+  "full_panel_complete": false,
+  "completed_conditions": [
+    {
+      "label": "Full",
+      "execution": "single",
+      "seeds": [
+        42
+      ]
+    },
+    {
+      "label": "Lite",
+      "execution": "single",
+      "seeds": [
+        42
+      ]
+    },
+    {
+      "label": "PlainMamba-L1",
+      "execution": "single",
+      "seeds": [
+        2025
+      ]
+    },
+    {
+      "label": "Matched-PlainMamba",
+      "execution": "single",
+      "seeds": [
+        42
+      ]
+    },
+    {
+      "label": "MaxViT-T",
+      "execution": "single",
+      "seeds": [
+        42
+      ]
+    },
+    {
+      "label": "Full",
+      "execution": "ensemble",
+      "seeds": [
+        42,
+        123,
+        2025
+      ]
+    },
+    {
+      "label": "MaxViT-T",
+      "execution": "ensemble",
+      "seeds": [
+        42,
+        123,
+        2025
+      ]
+    }
+  ],
+  "unmeasured_conditions": [
+    {
+      "label": "Lite",
+      "execution": "ensemble",
+      "missing_seeds": [
+        123,
+        2025
+      ]
+    },
+    {
+      "label": "PlainMamba-L1",
+      "execution": "ensemble",
+      "missing_seeds": [
+        42,
+        123
+      ]
+    },
+    {
+      "label": "Matched-PlainMamba",
+      "execution": "ensemble",
+      "missing_seeds": [
+        123,
+        2025
+      ]
+    }
+  ],
+  "unmeasured_ensemble_values_are_not_estimated": true,
+  "training_started_for_measurement": false,
+  "new_gpu_work_performed_for_this_public_addendum": false,
+  "new_training_performed_for_this_public_addendum": false
+}

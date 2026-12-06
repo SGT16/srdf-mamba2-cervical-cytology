@@ -1,0 +1,24 @@
+{
+  "audit_status": "passed",
+  "checks_passed": 532,
+  "checks_failed": 0,
+  "declared_conditions": 7,
+  "full_panel_complete": false,
+  "frozen_model_source_files_verified": 15,
+  "frozen_source_manifest_sha256": "33ad0f36ffdba93076c379a2ecc9d7c48ad5bba3b679ddc4e484455b0e221765",
+  "all_memory_baselines_mib": 0.0,
+  "distinct_worker_processes": 7,
+  "all_diagnostic_logits_bitwise_equal": true,
+  "raw_timing_samples_in_public_csv": 700,
+  "raw_report_not_redistributed": true,
+  "excluded_from_public_addendum": [
+    "local checkpoint mapping",
+    "private absolute paths",
+    "usernames",
+    "raw result/config provenance files",
+    "images",
+    "weights",
+    "per-image predictions"
+  ],
+  "numeric_summary": "Means, sample SD, medians, percentiles and memory differences were independently recomputed from the completed measurement report; no GPU or training was run for this audit."
+}

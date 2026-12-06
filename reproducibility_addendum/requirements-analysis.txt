@@ -1,0 +1,6 @@
+# Versions used for the CPU-only four-contrast reproduction in this addendum.
+# These are NOT a replacement for the recorded GPU training environment.
+numpy==2.3.5
+pandas==2.2.3
+scikit-learn==1.8.0
+matplotlib==3.10.8

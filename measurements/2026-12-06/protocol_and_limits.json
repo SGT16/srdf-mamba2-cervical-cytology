@@ -1,0 +1,117 @@
+{
+  "measurement_date": "2026-12-06",
+  "purpose": "Fixed-input implementation inference-cost profile; no accuracy evaluation",
+  "hardware": {
+    "gpu": "NVIDIA RTX A5500",
+    "scope": "one GPU and one measurement session",
+    "clocks_power_temperature_logged": false
+  },
+  "software": {
+    "cuda_runtime": "12.8",
+    "python_version": "3.12.11",
+    "platform": "Linux WSL2",
+    "torch": "2.9.1+cu128",
+    "torchvision": "0.24.1+cu128",
+    "timm": "1.0.27",
+    "mamba-ssm": "2.3.2.post1",
+    "numpy": "2.3.4",
+    "einops": "0.8.1",
+    "safetensors": "0.6.2"
+  },
+  "protocol": "Herlev, seven classes, test fold 0",
+  "single_checkpoint_seed_selection_priority": [
+    42,
+    123,
+    2025
+  ],
+  "single_checkpoint_selection_basis": "first available trained checkpoint in the declared seed priority; not accuracy",
+  "input": {
+    "shape": [
+      8,
+      1,
+      3,
+      224,
+      224
+    ],
+    "kind": "eight real test-manifest images",
+    "class_counts": {
+      "carcinoma_in_situ": 8
+    },
+    "selection": "lexicographically first eight unique image paths in the Full seed-42 fold-0 test manifest",
+    "transform": "Resize(int(224/0.875), bicubic), CenterCrop(224), RGB ToTensor, ImageNet mean/std",
+    "manifest_sha256": "12eb6c0491fdb0134284f242362657e0ef4106f351203f2994fce16bb469038d",
+    "prepared_tensor_sha256": "b0313c302fad9edcbe6ebaf82356510c0d9f2a099ee6975615b66ecdc01463a2",
+    "accuracy_evaluated": false,
+    "class_representative_sampling": false,
+    "image_files_included": false
+  },
+  "execution": {
+    "fresh_cuda_worker_processes": 7,
+    "model_mode": "eval",
+    "gradient_mode": "torch.inference_mode",
+    "precision": "bfloat16 autocast for model forward; float32 softmax and probability averaging",
+    "batch_size": 1,
+    "warmup_iterations": 30,
+    "timing_iterations_per_condition": 100,
+    "input_cycling": "same eight resident images repeated in fixed order",
+    "ensemble": "three seed models resident together; sequential forwards; arithmetic mean of probabilities",
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false,
+    "matmul_tf32": false,
+    "cudnn_tf32": false
+  },
+  "timing": {
+    "primary": "CUDA events",
+    "secondary": "synchronized host perf_counter_ns",
+    "cuda_scope": "start/end events bracket forward, per-model float32 softmax and probability averaging",
+    "host_scope": "starts before start-event record and ends after end-event synchronization",
+    "included": "GPU-resident input through returned class probabilities",
+    "excluded": [
+      "disk I/O",
+      "image preprocessing",
+      "CPU-to-GPU input transfer",
+      "model loading",
+      "direction-statistic CPU copying"
+    ],
+    "sd": "sample standard deviation, ddof=1; timing variability, not training-seed variability",
+    "p95": "linear percentile interpolation",
+    "timer_note": "CUDA and host times are distinct measurements. MaxViT-T single host mean is 0.166852945 ms below its CUDA mean; no causal explanation is inferred."
+  },
+  "memory": {
+    "primary": "absolute torch.cuda.max_memory_allocated, MiB",
+    "baseline_before_model_mib": 0.0,
+    "all_seven_baselines_equal_zero": true,
+    "steady": "allocated bytes after models and inputs are resident and warmup is complete",
+    "temporary": "absolute peak minus steady allocation",
+    "reserved": "torch.cuda.max_memory_reserved, reported separately",
+    "limitation": "PyTorch tensor allocation is not total physical-device memory utilization"
+  },
+  "diagnostics": {
+    "direction_statistics_in_timed_scope": false,
+    "equivalence": "all loaded-model logits bitwise equal with diagnostic statistics enabled and disabled on all eight inputs",
+    "comparison_records": 11,
+    "unique_checkpoint_identities": 9
+  },
+  "lite_identity": {
+    "status": "primary_checkpoint_identity_not_proven",
+    "same_checkpoint_proven": false,
+    "different_training_run_proven": false,
+    "trained_weights": true,
+    "interpretation": "Trained Lite implementation cost only. Do not pair its time/memory with primary OOF accuracy as results from the identical checkpoint. Neither identity nor a different training run is established.",
+    "new_training_required_to_report_this_cost_profile": false
+  },
+  "limitations": [
+    "One hardware/session/precision/224px/batch1 setting; 100 repeats are timing repeats, not independent training or hardware repetitions.",
+    "Eight sorted images are all carcinoma_in_situ; this is a fixed-input implementation cost probe, not representative patient/case evaluation or accuracy evaluation.",
+    "Preprocessing, file I/O, transfer, model loading and diagnostic statistic CPU copying are outside the timed scope.",
+    "PyTorch allocated/reserved tensor memory does not equal total device utilization.",
+    "Lite42 is trained but its identity to the primary manuscript run is unverified.",
+    "Three ensembles are unmeasured; do not estimate them by tripling single-model costs.",
+    "Implementation differences include backbone, operators and kernels; speed is not an isolated causal effect of weight sharing, fusion, or Mamba-2 alone.",
+    "GPU clocks/power/temperature and independent repeat sessions are not logged.",
+    "CUDA and synchronized host timers differ slightly: MaxViT single wall mean is 0.166853 ms below CUDA mean. Keep definitions separate; both give similar rankings."
+  ],
+  "relationship_to_other_costs": "These seven profiles replace the earlier standalone Table 11 inference profiles. Historical thirteen-model training-run costs in Supplementary Table S6 and separate B6 comparisons retain their own protocol and are not pooled or ranked with these profiles.",
+  "source_report_zip_sha256": "f7df7fb7766d2ffd22038791500c6f035f1b02a08afb2897301501b7ec3b2495",
+  "publication_status": "Offline additions package only; no commit publishing this new content is asserted."
+}

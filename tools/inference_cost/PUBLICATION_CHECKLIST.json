@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "purpose": "Public, inference-only distribution; no training or online publication was performed during preparation.",
+  "status": "passed_static_and_cpu_checks; CUDA execution pending on user hardware",
+  "source_package_sha256": "a5b2c41801a9c7aab80f13d634fa52183c92caf0d84ce002c4ea5f89530208c2",
+  "original_source_package_unchanged": true,
+  "public_changes": [
+    "README example paths replaced with generic research and USER paths; personal-environment wording removed.",
+    "CPU path-mapping test fixture paths generalized with identical assertions.",
+    "Public download instructions and integrity reports added."
+  ],
+  "frozen_source_files_verified_byte_identical": 15,
+  "runtime_and_launcher_files_byte_identical": [
+    "common.py",
+    "inventory.py",
+    "measure.py",
+    "run_measurement.ps1",
+    "run_measurement.bat"
+  ],
+  "source_manifest_byte_identical": true,
+  "licenses_preserved_byte_identical": [
+    "code_snapshot/PLAINMAMBA_LICENSE",
+    "code_snapshot/plainmamba_l1/MMCV-LICENSE"
+  ],
+  "syntax_checked_python_files": 14,
+  "cpu_tests": {
+    "run": 11,
+    "passed": 11,
+    "failed": 0,
+    "command": "python test_cpu.py"
+  },
+  "not_executed": [
+    "CUDA runtime measurement",
+    "trained checkpoint loading",
+    "logit equivalence on trained models",
+    "PowerShell runtime"
+  ],
+  "archive_scope": {
+    "weights_included": false,
+    "images_included": false,
+    "real_input_tensors_included": false,
+    "inventory_or_measurement_results_included": false,
+    "training_entrypoint_included": false,
+    "nested_archives_included": false,
+    "compiled_python_included": false
+  },
+  "content_scan": {
+    "private_user_identifiers_or_original_local_paths_found": false,
+    "credential_patterns_found": false,
+    "email_addresses_found": false,
+    "files_are_utf8_text": true,
+    "note": "Static pattern scan and reviewed path examples; upstream public author attribution, commit IDs, URLs and license text intentionally retained."
+  },
+  "defaults": {
+    "maxvit_initialization": "ImageNet pretrained followed by target-task fine-tuning",
+    "precision": "bf16",
+    "protocol": "Herlev",
+    "fold": 0,
+    "seeds": [
+      42,
+      123,
+      2025
+    ]
+  },
+  "file_hashes": [
+    {
+      "path": "PREPARATION_VALIDATION.json",
+      "bytes": 995,
+      "sha256": "379bd96a8636efb01ab3b34a95c88d17ed76cec528f465433e1222017eef978b"
+    },
+    {
+      "path": "README_TR.md",
+      "bytes": 12096,
+      "sha256": "7ac81fb04b6314b5c3e2994b5f0f7aec658ea0ae424e4520be9dfaf98b63f4b9"
+    },
+    {
+      "path": "READMEcode_download.md",
+      "bytes": 1839,
+      "sha256": "8fb9c93ea363a3f42a051ddaa042f68bbac243e2205ad1f27065373e611cdc56"
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "bytes": 2891,
+      "sha256": "33ad0f36ffdba93076c379a2ecc9d7c48ad5bba3b679ddc4e484455b0e221765"
+    },
+    {
+      "path": "code_snapshot/PLAINMAMBA_LICENSE",
+      "bytes": 11401,
+      "sha256": "b52e89b364918149602d3004e62093279198983b50e58c5896d2dfcfbdee82ad"
+    },
+    {
+      "path": "code_snapshot/cervical_benchmark/__init__.py",
+      "bytes": 348,
+      "sha256": "539371de893fe2f36568a587e64dfe38adfc7fad93d6d9885fccf95820a7f444"
+    },
+    {
+      "path": "code_snapshot/cervical_benchmark/models.py",
+      "bytes": 48002,
+      "sha256": "910887f8b10c52a849072dccd6b76d9fadb97d79fdcc922f518f4ee6c529216b"
+    },
+    {
+      "path": "code_snapshot/close_method.py",
+      "bytes": 2431,
+      "sha256": "5d91fea827d56cef387ec99c510b77a1b3066dc20ad1847d9636e8ca868ba6e2"
+    },
+    {
+      "path": "code_snapshot/matched_plainmamba.py",
+      "bytes": 4760,
+      "sha256": "325d5c25678efad9e44d655e2270775ad58a184300befd11e0d596fe9217298b"
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/CPU_PREFLIGHT.json",
+      "bytes": 1172,
+      "sha256": "88613cd3818373f139fd0dd92e894accf3417a2666dce8f356ed0741a75db576"
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/MMCV-LICENSE",
+      "bytes": 11413,
+      "sha256": "866d999d3ca92d2c5dc9b0afc941c5fac6529e2d180fc638274f91f7fce161d7"
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/PROVENANCE.md",
+      "bytes": 3326,
+      "sha256": "7b0f6384b9c1f242d3830edc6cbb7f7f2c45ad15643aaed476df0fc409b98629"
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/__init__.py",
+      "bytes": 56,
+      "sha256": "089d8bf63cd5c1ce8aa232ede4e1d0877bb55027ff974f642a78a08267b513cb"
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/compat.py",
+      "bytes": 7163,
+      "sha256": "2b8bf970dc7bd43f4064498e29028d26d8709a28b75bb19380599ac3198631b3"
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/custom_avg_pooling.py",
+      "bytes": 572,
+      "sha256": "0e4e9195cdab635e9d02f6d21aac242fd819d59a41a2dfa7bc0dd140f606ffcd"
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/patch_embed.py",
+      "bytes": 5881,
+      "sha256": "960fc7ca7940a867dde2cc1581f208e33955d7f33abee9c33191e3f1656de25e"
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/plain_mamba.py",
+      "bytes": 8623,
+      "sha256": "a728e20bd22c0e6aabf00dccfe38fb881b64dee6a1c490d742dbd7ab216c5aa5"
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/plain_mamba_layer.py",
+      "bytes": 11523,
+      "sha256": "8ee9ab2b8f6b5dc0bc10e82583b5db3cb5244bd5417e7d63c52460b8da95af9f"
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/upstream_digests.json",
+      "bytes": 1545,
+      "sha256": "4018f484b8f6727619fac3668f85e40d306b0f82281f3ab57e390e701337dc3e"
+    },
+    {
+      "path": "common.py",
+      "bytes": 12105,
+      "sha256": "e5242d523e3cc0fa06ea240ecec03f48e9a77cefd4004c3c5e89bc128477a83c"
+    },
+    {
+      "path": "inventory.py",
+      "bytes": 2312,
+      "sha256": "5eafc700fcfcf60960f9b974460904a979747fc7c936a1c02e21366ecc1b2bb9"
+    },
+    {
+      "path": "measure.py",
+      "bytes": 20330,
+      "sha256": "f54ea233d93ee76ad8e532cb31304f5473a00890495d182efe04e59cef7b705d"
+    },
+    {
+      "path": "run_measurement.bat",
+      "bytes": 755,
+      "sha256": "66e14be12a7469b6736cca5fab994528e77e6871c5d1d6172e0abd6c6070961f"
+    },
+    {
+      "path": "run_measurement.ps1",
+      "bytes": 1969,
+      "sha256": "e0baa2c43921914ba0c206bd518bd0805b826312f03995eeaa0c0a8b8d122e02"
+    },
+    {
+      "path": "test_cpu.py",
+      "bytes": 5695,
+      "sha256": "f3e6b0382988ff7baaadafeacbeb4541e672fdac6924b969dd217c3f60d11e0f"
+    }
+  ],
+  "hash_scope_note": "This file list covers payload files before this checklist and SHA256SUMS were added. SHA256SUMS covers every other archive member."
+}

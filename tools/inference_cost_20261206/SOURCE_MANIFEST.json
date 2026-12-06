@@ -1,0 +1,81 @@
+{
+  "origin": "Frozen project source distributed with SRDF_60_sonuc_agirliksiz(1).zip; measurement does not import any training entrypoint",
+  "model_source_sha256": "910887f8b10c52a849072dccd6b76d9fadb97d79fdcc922f518f4ee6c529216b",
+  "files": [
+    {
+      "path": "code_snapshot/PLAINMAMBA_LICENSE",
+      "sha256": "b52e89b364918149602d3004e62093279198983b50e58c5896d2dfcfbdee82ad",
+      "bytes": 11401
+    },
+    {
+      "path": "code_snapshot/cervical_benchmark/__init__.py",
+      "sha256": "539371de893fe2f36568a587e64dfe38adfc7fad93d6d9885fccf95820a7f444",
+      "bytes": 348
+    },
+    {
+      "path": "code_snapshot/cervical_benchmark/models.py",
+      "sha256": "910887f8b10c52a849072dccd6b76d9fadb97d79fdcc922f518f4ee6c529216b",
+      "bytes": 48002
+    },
+    {
+      "path": "code_snapshot/close_method.py",
+      "sha256": "5d91fea827d56cef387ec99c510b77a1b3066dc20ad1847d9636e8ca868ba6e2",
+      "bytes": 2431
+    },
+    {
+      "path": "code_snapshot/matched_plainmamba.py",
+      "sha256": "325d5c25678efad9e44d655e2270775ad58a184300befd11e0d596fe9217298b",
+      "bytes": 4760
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/CPU_PREFLIGHT.json",
+      "sha256": "88613cd3818373f139fd0dd92e894accf3417a2666dce8f356ed0741a75db576",
+      "bytes": 1172
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/MMCV-LICENSE",
+      "sha256": "866d999d3ca92d2c5dc9b0afc941c5fac6529e2d180fc638274f91f7fce161d7",
+      "bytes": 11413
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/PROVENANCE.md",
+      "sha256": "7b0f6384b9c1f242d3830edc6cbb7f7f2c45ad15643aaed476df0fc409b98629",
+      "bytes": 3326
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/__init__.py",
+      "sha256": "089d8bf63cd5c1ce8aa232ede4e1d0877bb55027ff974f642a78a08267b513cb",
+      "bytes": 56
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/compat.py",
+      "sha256": "2b8bf970dc7bd43f4064498e29028d26d8709a28b75bb19380599ac3198631b3",
+      "bytes": 7163
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/custom_avg_pooling.py",
+      "sha256": "0e4e9195cdab635e9d02f6d21aac242fd819d59a41a2dfa7bc0dd140f606ffcd",
+      "bytes": 572
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/patch_embed.py",
+      "sha256": "960fc7ca7940a867dde2cc1581f208e33955d7f33abee9c33191e3f1656de25e",
+      "bytes": 5881
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/plain_mamba.py",
+      "sha256": "a728e20bd22c0e6aabf00dccfe38fb881b64dee6a1c490d742dbd7ab216c5aa5",
+      "bytes": 8623
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/plain_mamba_layer.py",
+      "sha256": "8ee9ab2b8f6b5dc0bc10e82583b5db3cb5244bd5417e7d63c52460b8da95af9f",
+      "bytes": 11523
+    },
+    {
+      "path": "code_snapshot/plainmamba_l1/upstream_digests.json",
+      "sha256": "4018f484b8f6727619fac3668f85e40d306b0f82281f3ab57e390e701337dc3e",
+      "bytes": 1545
+    }
+  ]
+}

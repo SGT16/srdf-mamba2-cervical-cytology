@@ -1,0 +1,39 @@
+{
+  "cuda_initialized": false,
+  "cuda_kernel_extension_imported": true,
+  "gpu_test": false,
+  "official_commit": "0975a1d0d8bca50e7b85cf15e53de2a383ae12a0",
+  "packages": {
+    "einops": "0.8.1",
+    "mamba-ssm": "2.3.2.post1",
+    "timm": "1.0.27",
+    "torch": "2.9.1+cu128"
+  },
+  "panels": {
+    "5": {
+      "directions": 4,
+      "finite_all_parameter_gradients_smaller_32": true,
+      "finite_forward_224": true,
+      "layers": 24,
+      "parameters": 7359621
+    },
+    "7": {
+      "directions": 4,
+      "finite_all_parameter_gradients_smaller_32": true,
+      "finite_forward_224": true,
+      "layers": 24,
+      "parameters": 7360007
+    }
+  },
+  "published_checkpoint": {
+    "benchmark_training_initialization": "scratch; checkpoint is used only in this compatibility check",
+    "finite_cpu_forward_224": true,
+    "hf_commit": "7372078b5c5690b5cc14e680ce6e8fa6265cca0f",
+    "imagenet_head_parameters": 7551656,
+    "logits_argmax_on_linspace": 405,
+    "logits_mean": -0.02237810753285885,
+    "logits_std": 0.5592283010482788,
+    "sha256": "d09d7e638099efc5ed58cfab737375758567b46a8004fd5954947a81060f19fe",
+    "strict_matched_tensors": 361
+  }
+}

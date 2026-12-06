@@ -17,12 +17,36 @@ independently validated in a clinical workflow.
 - the `cervical_benchmark` Python package;
 - the six final protocol configurations;
 - fixed core, progressive, and controlled-removal run profiles;
-- dataset, grouping, protocol-fairness, and result-processing utilities; and
-- unit tests.
+- dataset, grouping, protocol-fairness, and result-processing utilities;
+- unit tests;
+- seven measured inference-cost profiles and their raw timing samples; and
+- an addendum with aggregate experiment records and analysis metadata.
 
-Raw or prepared datasets, example images, checkpoints, full run outputs,
-publication result tables, and third-party source trees are intentionally not
-included. Local data and generated outputs are excluded by `.gitignore`.
+Raw or prepared datasets, example images, checkpoints, and full training outputs
+are not included. The inference harness includes a limited frozen third-party
+source snapshot with its license and provenance records. Local data and generated
+outputs are excluded by `.gitignore`.
+
+## Inference measurements and supplementary records
+
+The [6 December 2026 measurements](measurements/2026-12-06/README_EN.md) cover
+five single-model profiles and two three-model ensembles: Full and pretrained
+MaxViT-T. [Timing samples](measurements/2026-12-06/timing_samples.csv) contain
+100 paired CUDA-event and synchronized-host observations per condition. These
+are seven measured conditions, not the full ten-condition panel.
+
+The [dated inference harness](tools/inference_cost_20261206/README.md) records
+the actual measurement sources and frozen model snapshot; the earlier
+[preparation harness](tools/inference_cost/README_TR.md) is retained separately.
+The [reproducibility addendum](reproducibility_addendum/README_EN.md) provides
+aggregate experiment records, comparison tables and coverage information.
+
+These profiles use fixed inputs and a specific hardware and software environment.
+The Lite checkpoint was trained, but its identity with the checkpoint used for
+primary accuracy results is not established. Exact reruns require separately
+available checkpoints, inputs, and a compatible environment; they are not
+self-contained in this repository. See the measurement documentation for the
+protocol, provenance and remaining unmeasured conditions.
 
 ## Installation
 

@@ -1,0 +1,5 @@
+analysis_role,condition_sets,runs_per_condition,training_records,included_in_1965_total
+primary,125,15,1875,True
+full_training_repeat,4,15,60,True
+sharing_fusion_control_repeat,2,15,30,True
+separate_RIVA_patch_group_sensitivity,13,15,195,False
